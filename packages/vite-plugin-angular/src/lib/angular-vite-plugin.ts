@@ -187,6 +187,7 @@ export function angular(options?: PluginOptions): Plugin[] {
     return {
       name: '@analogjs/vite-plugin-angular',
       async config(config, { command }) {
+        console.warn('✅ @analogjs/vite-plugin-angular started');
         watchMode = command === 'serve';
         isProd =
           config.mode === 'production' ||

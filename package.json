@@ -218,7 +218,8 @@
       "lmdb",
       "msgpackr-extract",
       "nx",
-      "sharp"
+      "sharp",
+      "unrs-resolver"
     ]
   }
 }

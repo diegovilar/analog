@@ -65,6 +65,7 @@ export function nitro(options?: Options, nitroOptions?: NitroConfig): Plugin[] {
     {
       name: '@analogjs/vite-plugin-nitro',
       async config(userConfig, { mode, command }) {
+        console.warn('✅ @analogjs/vite-plugin-nitro started');
         isServe = command === 'serve';
         isBuild = command === 'build';
         ssrBuild = userConfig.build?.ssr === true;
@@ -342,7 +343,7 @@ export function nitro(options?: Options, nitroOptions?: NitroConfig): Plugin[] {
                * as it won't resolve the renderer.ts file correctly in node.
                */
               import { eventHandler, getResponseHeader } from 'h3';
-              
+
               // @ts-ignore
               import renderer from '${ssrEntry}';
               // @ts-ignore
@@ -354,7 +355,7 @@ export function nitro(options?: Options, nitroOptions?: NitroConfig): Plugin[] {
                 if (noSSR === 'true') {
                   return template;
                 }
-              
+
                 const html = await renderer(event.node.req.url, template, {
                   req: event.node.req,
                   res: event.node.res,
@@ -466,6 +467,9 @@ export function nitro(options?: Options, nitroOptions?: NitroConfig): Plugin[] {
           const nitro = await createNitro({
             dev: true,
             ...nitroConfig,
+            devErrorHandler(error, event, _) {
+              console.warn(`⚠️ An error occurred: ${error.message}`);
+            },
           });
           const server = createDevServer(nitro);
           await build(nitro);

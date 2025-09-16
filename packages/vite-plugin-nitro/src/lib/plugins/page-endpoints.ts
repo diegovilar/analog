@@ -46,7 +46,7 @@ export function pageEndpointsPlugin() {
                 : `
                 export const action = () => {
                   return {};
-                }              
+                }
               `
             }
 
@@ -76,11 +76,11 @@ export function pageEndpointsPlugin() {
                 } catch(e) {
                   console.error(\` An error occurred: \$\{e\}\`)
                   throw e;
-                }               
+                }
               }
             });
           `;
-
+        console.warn('✅ Transformed page endpoint:', id);
         return {
           code,
           map: null,
